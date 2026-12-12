@@ -26,12 +26,14 @@ foods = [
     {"store": "麵匡匡", "name": "鹹蛋黃拉麵", "price": 215, "type": "日式"},
 ]
 budget = int(input("請輸入最高餐費預算："))
+category = input("請選擇料理類型（台式/日式/火鍋/蓋飯/不限）：").strip()
 results = []
 for food in foods:
-    if food["price"] <= budget:
+    if food["price"] <= budget and (food["type"] == category or category == "不限"):
         results.append(food)
 if len(results) == 0:
-    print("沒有符合預算的餐點")
+    print("沒有符合條件的餐點")
 else:
+    print("共有", len(results), "筆符合條件的餐點")
     for food in results:
         print(food["store"], food["name"], food["price"], "元")
