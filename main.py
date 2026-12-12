@@ -25,14 +25,17 @@ foods = [
     {"store": "麵匡匡", "name": "麻辣拉麵", "price": 225, "type": "日式"},
     {"store": "麵匡匡", "name": "鹹蛋黃拉麵", "price": 215, "type": "日式"},
 ]
+import random
+# 輸入預算
 def get_budget():
     while True:
-        budget = input("請輸入最高餐費預算：")
+        budget = input("請輸入最高餐費預算：").strip()
 
         if budget.isdecimal():
             return int(budget)
         else:
             print("請輸入非負整數！")
+# 選擇料理類型
 def get_category():
     categories = ["台式", "日式", "火鍋", "蓋飯", "不限"]
 
@@ -43,6 +46,7 @@ def get_category():
             return category
         else:
             print("料理類型不存在，請重新輸入！")
+# 篩選符合條件的餐點
 def filter_foods(foods, budget, category):
     results = []
 
@@ -51,6 +55,7 @@ def filter_foods(foods, budget, category):
             results.append(food)
 
     return results
+# 顯示篩選結果
 def show_results(results):
     if len(results) == 0:
         print("沒有符合條件的餐點")
@@ -59,11 +64,13 @@ def show_results(results):
 
         for food in results:
             print(food["store"], food["name"], food["price"], "元")
+# 隨機推薦餐點
 def recommend_food(results):
     if len(results) > 0:
         choice = random.choice(results)
         print("今日推薦：")
         print(choice["store"], choice["name"], choice["price"], "元")
+# 主程式
 budget = get_budget()
 category = get_category()
 results = filter_foods(foods, budget, category)
