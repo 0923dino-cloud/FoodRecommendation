@@ -25,11 +25,23 @@ foods = [
     {"store": "麵匡匡", "name": "麻辣拉麵", "price": 225, "type": "日式"},
     {"store": "麵匡匡", "name": "鹹蛋黃拉麵", "price": 215, "type": "日式"},
 ]
-budget = int(input("請輸入最高餐費預算："))
-category = input("請選擇料理類型（台式/日式/火鍋/蓋飯/不限）：").strip()
+import random
+while True:
+    budget = input("請輸入最高餐費預算：")
 
+    if budget.isdigit():
+        budget = int(budget)
+        break
+    else:
+        print("請輸入非負整數！")
+categories = ["台式", "日式", "火鍋", "蓋飯", "不限"]
+while True:
+    category = input("請選擇料理類型（台式/日式/火鍋/蓋飯/不限）：").strip()
+    if category in categories:
+        break
+    else:
+        print("料理類型不存在，請重新輸入！")
 results = []
-
 for food in foods:
     if food["price"] <= budget and (food["type"] == category or category == "不限"):
         results.append(food)
@@ -39,10 +51,7 @@ else:
     print("共有", len(results), "筆符合條件的餐點")
     for food in results:
         print(food["store"], food["name"], food["price"], "元")
-import random
 if len(results) > 0:
-    choice=random.choice(results)
+    choice = random.choice(results)
     print("今日推薦：")
     print(choice["store"], choice["name"], choice["price"], "元")
-else:
-    print("沒有餐點可以推薦")
